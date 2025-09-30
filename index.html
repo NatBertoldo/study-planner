@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma de Estudos - Hello Kitty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f48fb1 100%);
+            min-height: 100vh;
+        }
+        
+        .hello-kitty-bow {
+            width: 20px;
+            height: 20px;
+            background: #e91e63;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        .hello-kitty-bow::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ad1457;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .kitty-checkbox {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e91e63;
+            border-radius: 50%;
+            background: white;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .kitty-checkbox:checked {
+            background: #e91e63;
+            border-color: #ad1457;
+        }
+        
+        .kitty-checkbox:checked::after {
+            content: '♡';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .completed-task {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #e91e63, #f48fb1);
+            border-radius: 20px;
+            height: 12px;
+            transition: width 0.5s ease;
+        }
+        
+        .kitty-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #f8bbd9;
+            box-shadow: 0 8px 32px rgba(233, 30, 99, 0.1);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            color: #e91e63;
+            animation: float-up 2s ease-out forwards;
+            z-index: 1000;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.5);
+            }
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #e91e63, #f48fb1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-pink-600 mb-2">
+                <span class="hello-kitty-bow"></span>
+                 Desenvolvedor em fase de desenvolvimento!
+                <span class="hello-kitty-bow"></span>
+            </h1>
+            <p class="text-pink-500 text-lg">Laravel + Vue + Inertia</p>
+            
+            <!-- Progress Overview -->
+            <div class="kitty-card rounded-2xl p-6 mt-6">
+                <h2 class="text-xl font-semibold text-pink-600 mb-4">Progresso Geral</h2>
+                <div class="bg-pink-100 rounded-full h-4 mb-2">
+                    <div class="progress-bar h-4 rounded-full" id="overallProgress" style="width: 0%"></div>
+                </div>
+                <p class="text-pink-600 font-medium">
+                    <span id="completedTasks">0</span> de <span id="totalTasks">0</span> tarefas concluídas
+                    (<span id="progressPercentage">0</span>%)
+                </p>
+            </div>
+        </div>
+
+        <!-- Study Sections -->
+        <div class="space-y-6">
+            <!-- Section 1: HTML + CSS -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    1. HTML + CSS
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="1">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de HTML5 e CSS3 - Curso em Vídeo (40 aulas)</p>
+                            <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="1">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso Rápido de HTML e CSS (Matheus Battisti)</p>
+                            <a href="https://www.youtube.com/watch?v=epDCjksKMok" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="1">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar uma página de portfólio simples com HTML e CSS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: JavaScript -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    2. JavaScript
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="2">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de JavaScript Completo - Curso em Vídeo (112 aulas)</p>
+                            <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ6eTtGfjJ1j3a2RdMRRH2" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="2">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">JavaScript Moderno em 1 vídeo (Matheus Battisti)</p>
+                            <a href="https://www.youtube.com/watch?v=i6Oi-YtXnAU" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="2">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar uma lista de tarefas (to-do list) interativa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: PHP -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    3. PHP
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="3">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de PHP Básico - Curso em Vídeo (37 aulas)</p>
+                            <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="3">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso Completo de PHP - B7Web</p>
+                            <a href="https://www.youtube.com/playlist?list=PLylC5oJ1NFZkx8xq-MF6U_7v0LqErvDtj" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="3">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar um CRUD simples de produtos em PHP puro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Laravel -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    4. Laravel
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="4">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de Laravel 10 - Matheus Battisti</p>
+                            <a href="https://www.youtube.com/playlist?list=PLnDvRpP8BneyVA0SZ2okm-QBojomniQVO" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="4">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso Completo Laravel 10 - EspecializaTi</p>
+                            <a href="https://www.youtube.com/watch?v=ub3tD0V4Qj8" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="4">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar um sistema de cadastro de usuários/escolas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: SQL -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    5. SQL (Banco de Dados)
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="5">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de MySQL - Curso em Vídeo (18 aulas)</p>
+                            <a href="https://www.youtube.com/playlist?list=PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="5">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">SQL Completo em 1 vídeo (Bóson Treinamentos)</p>
+                            <a href="https://www.youtube.com/watch?v=Ofktsne-utM" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="5">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar tabelas schools e students e praticar SELECT/INSERT/UPDATE/DELETE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Vue.js -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    6. Vue.js
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="6">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Curso de Vue 3 - Matheus Battisti</p>
+                            <a href="https://www.youtube.com/playlist?list=PLnDvRpP8Bnexu5wvxogy6N49_S5Xk8Cze" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="6">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Vue 3 do Zero - CFBCursos</p>
+                            <a href="https://www.youtube.com/playlist?list=PLx4x_zx8csUglgKTmgfVFEhWWBQCasNGi" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Ver playlist
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="6">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Criar uma aplicação de notas ou lista de tarefas em Vue</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Inertia.js -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    7. Inertia.js
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="7">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Inertia.js Crash Course (Code with Dary - EN)</p>
+                            <a href="https://www.youtube.com/watch?v=l2iCYf4SjNg" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="7">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Laravel + Inertia + Vue - Rafael Capra (PT-BR)</p>
+                            <a href="https://www.youtube.com/watch?v=QLyHY6fjxmk" 
+                               target="_blank" rel="noopener noreferrer" 
+                               class="text-pink-500 hover:text-pink-600 text-sm underline">
+                               Assistir vídeo
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="7">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Projeto: Conectar Laravel + Vue usando Inertia e montar CRUD de escolas e alunos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Final Project -->
+            <div class="kitty-card rounded-2xl p-6">
+                <h2 class="section-header text-2xl font-bold mb-4">
+                    8. Projeto Final
+                </h2>
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="8">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Login/Registro de usuários</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="8">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">CRUD de Escolas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="8">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">CRUD de Estudantes vinculados às escolas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="8">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Interface com Vue + TailwindCSS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" class="kitty-checkbox mt-1" data-section="8">
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-800">Deploy no Railway/Render</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Motivational Message -->
+        <div class="text-center mt-8 p-6 kitty-card rounded-2xl">
+            <p class="text-pink-600 font-medium text-lg">
+                ✨ Você consegue! Cada checkbox marcado é um passo mais perto do seu objetivo! ✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Load saved progress from localStorage
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('.kitty-checkbox');
+            checkboxes.forEach((checkbox, index) => {
+                const saved = localStorage.getItem(`task-${index}`);
+                if (saved === 'true') {
+                    checkbox.checked = true;
+                    updateTaskAppearance(checkbox);
+                }
+            });
+            updateProgress();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.kitty-checkbox');
+            checkboxes.forEach((checkbox, index) => {
+                localStorage.setItem(`task-${index}`, checkbox.checked);
+            });
+        }
+
+        // Update task appearance when completed
+        function updateTaskAppearance(checkbox) {
+            const taskContainer = checkbox.closest('.flex');
+            if (checkbox.checked) {
+                taskContainer.classList.add('completed-task');
+            } else {
+                taskContainer.classList.remove('completed-task');
+            }
+        }
+
+        // Create floating hearts animation
+        function createFloatingHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-hearts';
+            heart.textContent = '💖';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        // Update overall progress
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.kitty-checkbox');
+            const totalTasks = checkboxes.length;
+            const completedTasks = document.querySelectorAll('.kitty-checkbox:checked').length;
+            const percentage = Math.round((completedTasks / totalTasks) * 100);
+
+            document.getElementById('totalTasks').textContent = totalTasks;
+            document.getElementById('completedTasks').textContent = completedTasks;
+            document.getElementById('progressPercentage').textContent = percentage;
+            document.getElementById('overallProgress').style.width = percentage + '%';
+        }
+
+
+
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            
+            const checkboxes = document.querySelectorAll('.kitty-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function(e) {
+                    updateTaskAppearance(this);
+                    updateProgress();
+                    saveProgress();
+                    
+                    // Create floating heart animation when checking
+                    if (this.checked) {
+                        const rect = this.getBoundingClientRect();
+                        createFloatingHeart(rect.left + rect.width/2, rect.top + rect.height/2);
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986ffef221e5011b',t:'MTc1OTE5NjI1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
